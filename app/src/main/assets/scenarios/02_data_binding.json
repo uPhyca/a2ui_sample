@@ -1,0 +1,170 @@
+{
+  "title": "2. データバインディング",
+  "description": "コンポーネントはデータモデルのパスを参照するだけにして、あとから updateDataModel で値だけを差し替える。",
+  "prompt": "荷物の配送状況を見せて",
+  "start": [
+    {
+      "version": "v0.9.1",
+      "createSurface": {
+        "surfaceId": "delivery",
+        "catalogId": "https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json"
+      }
+    },
+    {
+      "version": "v0.9.1",
+      "updateDataModel": {
+        "surfaceId": "delivery",
+        "path": "/",
+        "value": {
+          "status": "注文を受け付けました",
+          "history": [
+            {
+              "time": "09:00",
+              "text": "注文を受け付けました"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "version": "v0.9.1",
+      "updateComponents": {
+        "surfaceId": "delivery",
+        "components": [
+          {
+            "id": "root",
+            "component": "Card",
+            "child": "col"
+          },
+          {
+            "id": "col",
+            "component": "Column",
+            "children": [
+              "title",
+              "status",
+              "divider",
+              "historyTitle",
+              "history"
+            ]
+          },
+          {
+            "id": "title",
+            "component": "Text",
+            "text": "配送状況",
+            "variant": "h3"
+          },
+          {
+            "id": "status",
+            "component": "Text",
+            "text": {
+              "path": "/status"
+            },
+            "variant": "h4"
+          },
+          {
+            "id": "divider",
+            "component": "Divider"
+          },
+          {
+            "id": "historyTitle",
+            "component": "Text",
+            "text": "履歴",
+            "variant": "caption"
+          },
+          {
+            "id": "history",
+            "component": "Column",
+            "children": {
+              "componentId": "historyRow",
+              "path": "/history"
+            }
+          },
+          {
+            "id": "historyRow",
+            "component": "Row",
+            "children": [
+              "historyTime",
+              "historyText"
+            ],
+            "align": "center"
+          },
+          {
+            "id": "historyTime",
+            "component": "Text",
+            "text": {
+              "path": "time"
+            },
+            "variant": "caption"
+          },
+          {
+            "id": "historyText",
+            "component": "Text",
+            "text": {
+              "path": "text"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "delayMs": 2000
+    },
+    {
+      "version": "v0.9.1",
+      "updateDataModel": {
+        "surfaceId": "delivery",
+        "path": "/status",
+        "value": "発送しました"
+      }
+    },
+    {
+      "version": "v0.9.1",
+      "updateDataModel": {
+        "surfaceId": "delivery",
+        "path": "/history",
+        "value": [
+          {
+            "time": "09:00",
+            "text": "注文を受け付けました"
+          },
+          {
+            "time": "11:30",
+            "text": "倉庫から発送しました"
+          }
+        ]
+      }
+    },
+    {
+      "delayMs": 2000
+    },
+    {
+      "version": "v0.9.1",
+      "updateDataModel": {
+        "surfaceId": "delivery",
+        "path": "/status",
+        "value": "配達中です"
+      }
+    },
+    {
+      "version": "v0.9.1",
+      "updateDataModel": {
+        "surfaceId": "delivery",
+        "path": "/history",
+        "value": [
+          {
+            "time": "09:00",
+            "text": "注文を受け付けました"
+          },
+          {
+            "time": "11:30",
+            "text": "倉庫から発送しました"
+          },
+          {
+            "time": "14:10",
+            "text": "配達員が持ち出しました"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "title": "4. 端末内の関数",
+  "description": "ボタンの action に functionCall を指定すると、エージェントに送らずに端末内の関数が動く。ここではアプリが独自のカタログで足した randomInt を呼ぶ。",
+  "prompt": "サイコロを振りたい",
+  "start": [
+    {
+      "version": "v0.9.1",
+      "createSurface": {
+        "surfaceId": "dice",
+        "catalogId": "https://a2ui-sample.example/catalogs/basic-random/v1"
+      }
+    },
+    {
+      "version": "v0.9.1",
+      "updateDataModel": {
+        "surfaceId": "dice",
+        "path": "/dice",
+        "value": {
+          "value": "-"
+        }
+      }
+    },
+    {
+      "version": "v0.9.1",
+      "updateComponents": {
+        "surfaceId": "dice",
+        "components": [
+          {
+            "id": "root",
+            "component": "Card",
+            "child": "col"
+          },
+          {
+            "id": "col",
+            "component": "Column",
+            "children": [
+              "title",
+              "value",
+              "roll"
+            ],
+            "align": "center"
+          },
+          {
+            "id": "title",
+            "component": "Text",
+            "text": "サイコロ",
+            "variant": "h3"
+          },
+          {
+            "id": "value",
+            "component": "Text",
+            "text": {
+              "path": "/dice/value"
+            },
+            "variant": "h1"
+          },
+          {
+            "id": "roll",
+            "component": "Button",
+            "child": "rollLabel",
+            "variant": "primary",
+            "action": {
+              "functionCall": {
+                "call": "randomInt",
+                "args": {
+                  "min": 1,
+                  "max": 6,
+                  "target": "/dice/value"
+                }
+              }
+            }
+          },
+          {
+            "id": "rollLabel",
+            "component": "Text",
+            "text": "振る"
+          }
+        ]
+      }
+    }
+  ]
+}

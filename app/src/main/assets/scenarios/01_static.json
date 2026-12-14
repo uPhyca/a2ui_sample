@@ -1,0 +1,72 @@
+{
+  "title": "1. 静的な表示",
+  "description": "createSurface でサーフェスを作り、updateComponents でコンポーネントを並べるだけの最小の例。",
+  "prompt": "今日の天気を教えて",
+  "start": [
+    {
+      "version": "v0.9.1",
+      "createSurface": {
+        "surfaceId": "weather",
+        "catalogId": "https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json"
+      }
+    },
+    {
+      "version": "v0.9.1",
+      "updateComponents": {
+        "surfaceId": "weather",
+        "components": [
+          {
+            "id": "root",
+            "component": "Card",
+            "child": "col"
+          },
+          {
+            "id": "col",
+            "component": "Column",
+            "children": [
+              "title",
+              "summary",
+              "divider",
+              "detail"
+            ]
+          },
+          {
+            "id": "title",
+            "component": "Text",
+            "text": "東京の天気",
+            "variant": "h3"
+          },
+          {
+            "id": "summary",
+            "component": "Row",
+            "children": [
+              "icon",
+              "summaryText"
+            ],
+            "align": "center"
+          },
+          {
+            "id": "icon",
+            "component": "Icon",
+            "name": "info"
+          },
+          {
+            "id": "summaryText",
+            "component": "Text",
+            "text": "晴れのち曇り"
+          },
+          {
+            "id": "divider",
+            "component": "Divider"
+          },
+          {
+            "id": "detail",
+            "component": "Text",
+            "text": "最高 12℃ / 最低 4℃。降水確率は 10% です。",
+            "variant": "caption"
+          }
+        ]
+      }
+    }
+  ]
+}

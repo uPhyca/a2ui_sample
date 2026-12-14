@@ -1,0 +1,222 @@
+{
+  "title": "3. 操作の往復",
+  "description": "入力コンポーネントの値はデータモデルに書き込まれる。ボタンを押すと action がエージェントに届き、返ってきたメッセージで同じサーフェスが書き換わる。",
+  "prompt": "宿の予約フォームを出して",
+  "start": [
+    {
+      "version": "v0.9.1",
+      "createSurface": {
+        "surfaceId": "booking",
+        "catalogId": "https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json",
+        "sendDataModel": true
+      }
+    },
+    {
+      "version": "v0.9.1",
+      "updateDataModel": {
+        "surfaceId": "booking",
+        "path": "/",
+        "value": {
+          "form": {
+            "name": "",
+            "plan": [
+              "朝食付き"
+            ],
+            "nights": 2,
+            "agree": false
+          }
+        }
+      }
+    },
+    {
+      "version": "v0.9.1",
+      "updateComponents": {
+        "surfaceId": "booking",
+        "components": [
+          {
+            "id": "root",
+            "component": "Card",
+            "child": "col"
+          },
+          {
+            "id": "col",
+            "component": "Column",
+            "children": [
+              "title",
+              "name",
+              "plan",
+              "nights",
+              "agree",
+              "submit"
+            ]
+          },
+          {
+            "id": "title",
+            "component": "Text",
+            "text": "宿の予約",
+            "variant": "h3"
+          },
+          {
+            "id": "name",
+            "component": "TextField",
+            "label": "お名前",
+            "value": {
+              "path": "/form/name"
+            }
+          },
+          {
+            "id": "plan",
+            "component": "ChoicePicker",
+            "label": "プラン",
+            "variant": "mutuallyExclusive",
+            "displayStyle": "chips",
+            "options": [
+              {
+                "label": "素泊まり",
+                "value": "素泊まり"
+              },
+              {
+                "label": "朝食付き",
+                "value": "朝食付き"
+              },
+              {
+                "label": "2 食付き",
+                "value": "2 食付き"
+              }
+            ],
+            "value": {
+              "path": "/form/plan"
+            }
+          },
+          {
+            "id": "nights",
+            "component": "Slider",
+            "label": "泊数",
+            "min": 1,
+            "max": 7,
+            "value": {
+              "path": "/form/nights"
+            }
+          },
+          {
+            "id": "agree",
+            "component": "CheckBox",
+            "label": "キャンセル規定に同意する",
+            "value": {
+              "path": "/form/agree"
+            }
+          },
+          {
+            "id": "submit",
+            "component": "Button",
+            "child": "submitLabel",
+            "variant": "primary",
+            "action": {
+              "event": {
+                "name": "submit",
+                "context": {
+                  "name": {
+                    "path": "/form/name"
+                  },
+                  "plan": {
+                    "path": "/form/plan"
+                  },
+                  "nights": {
+                    "path": "/form/nights"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": "submitLabel",
+            "component": "Text",
+            "text": "予約する"
+          }
+        ]
+      }
+    }
+  ],
+  "actions": {
+    "submit": [
+      {
+        "delayMs": 600
+      },
+      {
+        "version": "v0.9.1",
+        "updateDataModel": {
+          "surfaceId": "booking",
+          "path": "/result",
+          "value": {
+            "message": "{{context.name}} 様、{{context.plan}}で {{context.nights}} 泊のご予約を承りました。"
+          }
+        }
+      },
+      {
+        "version": "v0.9.1",
+        "updateComponents": {
+          "surfaceId": "booking",
+          "components": [
+            {
+              "id": "root",
+              "component": "Card",
+              "child": "doneCol"
+            },
+            {
+              "id": "doneCol",
+              "component": "Column",
+              "children": [
+                "doneTitle",
+                "doneMessage",
+                "edit"
+              ]
+            },
+            {
+              "id": "doneTitle",
+              "component": "Text",
+              "text": "予約が完了しました",
+              "variant": "h3"
+            },
+            {
+              "id": "doneMessage",
+              "component": "Text",
+              "text": {
+                "path": "/result/message"
+              }
+            },
+            {
+              "id": "edit",
+              "component": "Button",
+              "child": "editLabel",
+              "action": {
+                "event": {
+                  "name": "edit"
+                }
+              }
+            },
+            {
+              "id": "editLabel",
+              "component": "Text",
+              "text": "内容を変更する"
+            }
+          ]
+        }
+      }
+    ],
+    "edit": [
+      {
+        "version": "v0.9.1",
+        "updateComponents": {
+          "surfaceId": "booking",
+          "components": [
+            {
+              "id": "root",
+              "component": "Card",
+              "child": "col"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
