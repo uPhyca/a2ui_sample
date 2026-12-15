@@ -66,6 +66,8 @@ LLM につなぐ場合は、`A2uiAgent` を実装したクラスを作り、`Sam
 - `actions` のキーは action の `name` です。台本にない action には何も返しません。
 - `actions` の中の文字列では、`{{context.キー}}` が action の `context` の値に置き換わります。
 
+台本を Claude Code などの AI に作らせるときのプロンプトの例を、[docs/scenario-prompt.md](docs/scenario-prompt.md) に置いています。
+
 ## 気づいた点
 
 `updateDataModel` は、その値を参照するコンポーネントの `updateComponents` より先に送っています。逆の順番で送ったところ、値を参照するコンポーネントが読み込み中の表示のままになり、あとから値を送っても表示されませんでした（1.0.0-alpha02 のエミュレータでの観察。原因は未調査）。値がすでにあるパスをあとから更新する場合は、表示に反映されます。
